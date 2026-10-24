@@ -8,6 +8,8 @@ manifest:
       url-base: https://github.com/caksoylar
     - name: carrefinho
       url-base: https://github.com/carrefinho
+    - name: elekit-official
+      url-base: https://github.com/elekit-official
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -20,5 +22,9 @@ manifest:
       remote: carrefinho
       # ▼ 最新ZMK(Zephyr 4.1)に対応した専用ブランチへと切り替えます！
       revision: feat/new-status-screens
+    - name: zmk_encoder
+      remote: elekit-official
+      revision: main
+      path: modules/zmk_encoder
   self:
     path: config

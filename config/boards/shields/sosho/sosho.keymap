@@ -12,18 +12,14 @@
 
 / {
     behaviors {
-        //エンコーダにスクロールを割り当てるためのビヘイビア
-        msc_ec_l: sensor_rotation_scroll_L {
-            compatible = "zmk,behavior-sensor-rotate-var";
+        // 新モジュール：エンコーダにスクロールを割り当てるためのビヘイビア（フリーズ対策版）
+        ec_ms_l: ec_ms_h {
+            compatible = "zmk,behavior-encoder-mouse-scroll";
             #sensor-binding-cells = <2>;
-            bindings = <&msc>, <&msc>;
-            tap-ms = <20>;
         };
-        msc_ec_r: sensor_rotation_scroll_R {
-            compatible = "zmk,behavior-sensor-rotate-var";
+        ec_ms_r: ec_ms_v {
+            compatible = "zmk,behavior-encoder-mouse-scroll";
             #sensor-binding-cells = <2>;
-            bindings = <&msc>, <&msc>;
-            tap-ms = <20>;
         };
     };
 };
@@ -115,7 +111,7 @@
             key-positions = <2 3>;
             bindings = <&kp N0>;
         };
-          // 26番と27番のキー同時押しで「1」を入力するコンボ
+        // 26番と27番のキー同時押しで「1」を入力するコンボ
         combo_1 {
             timeout-ms = <90>;
             key-positions = <26 27>;
@@ -127,8 +123,6 @@
             key-positions = <25 26>;
             bindings = <&kp N2>;
         };
-
-
 
         //作ったけど消した。ポインティングデバイスをスクロールにしたい人向け
         //31 M 32 ,
@@ -147,42 +141,42 @@
         default_layer {
             display-name = "Base"; // ← ★ここに追加！
             bindings = <
-                &kp ENTER    &kp Q   &kp W  &kp E  &kp R  &kp T        &kp Y  &kp U  &kp I      &kp O    &kp P     &kp BSPC
-                &mt LCTRL SPACE  &kp A  &lt 4 S &kp D  &kp F &kp G     &kp H  &kp J  &kp K      &kp L    &kp SQT   &kp ENTER
-                &kp LSHFT  &kp Z   &kp X  &kp C  &kp V  &kp B          &kp N  &kp M  &kp COMMA  &kp DOT  &kp SLASH &kp LSHFT
-                &kp GRAVE  &kp LALT     &lt 2 SPACE  &kp TAB           &kp LG(LS(S)) &mo 1      &mo 3     &kp LGUI
+                &kp ENTER        &kp Q    &kp W  &kp E       &kp R   &kp T        &kp Y         &kp U  &kp I      &kp O    &kp P     &kp BSPC
+                &mt LCTRL SPACE  &kp A    &lt 4 S &kp D      &kp F   &kp G        &kp H         &kp J  &kp K      &kp L    &kp SQT   &kp ENTER
+                &kp LSHFT        &kp Z    &kp X  &kp C       &kp V   &kp B        &kp N         &kp M  &kp COMMA  &kp DOT  &kp SLASH &kp LSHFT
+                &kp GRAVE        &kp LALT        &lt 2 SPACE &kp TAB              &kp LG(LS(S)) &mo 1             &mo 3    &kp LGUI
             >;
-            //&msc_ec_lとrは、上のビヘイビアで作ったもの。
-            sensor-bindings = <&inc_dec_kp PAGE_DOWN PAGE_UP &msc_ec_r SCRL_UP SCRL_DOWN>;
+            // &ec_ms_r は上のビヘイビアで作った新モジュールのもの。
+            sensor-bindings = <&inc_dec_kp PAGE_DOWN PAGE_UP &ec_ms_r SCRL_UP SCRL_DOWN>;
         };
     
         layer_1 {
             display-name = "Num"; // ← ★ここに追加！（数字・移動レイヤー）
             bindings = <
-                &kp GRAVE &kp N1  &kp N2  &kp UP  &kp N4  &kp N5       &kp HOME   &kp F7  &kp F8  &kp F9  &kp N0 &kp BSPC
-                &trans  &trans &kp LEFT &kp DOWN &kp RIGHT &trans      &kp END    &kp F4  &kp F5  &kp F6   &kp F12 &kp ENTER
-                &trans    &trans &trans &trans &trans &trans           &kp  F10   &kp F1  &kp F2  &kp F3   &kp F11 &kp LSHFT
-                &trans    &trans               &trans &trans           &kp LA(LS(KP_NLCK))    &trans       &kp RBKT &kp NUHS
+                &kp GRAVE &kp N1 &kp N2   &kp UP   &kp N4    &kp N5       &kp HOME            &kp F7 &kp F8 &kp F9   &kp N0   &kp BSPC
+                &trans    &trans &kp LEFT &kp DOWN &kp RIGHT &trans       &kp END             &kp F4 &kp F5 &kp F6   &kp F12  &kp ENTER
+                &trans    &trans &trans   &trans   &trans    &trans       &kp F10             &kp F1 &kp F2 &kp F3   &kp F11  &kp LSHFT
+                &trans    &trans                   &trans    &trans       &kp LA(LS(KP_NLCK)) &trans        &kp RBKT &kp NUHS
             >;
         };
 
         layer_2 {
             display-name = "Sym"; // ← ★ここに追加！（記号・マクロレイヤー）
             bindings = <
-                &kp DEL &kp P  &mkp MB4 &kp UP &mkp MB5 &kp LC(LS(T))    &kp EXCL  &kp N7  &kp N8  &kp N9 &kp RBKT   &kp BSPC
-                &kp M &kp H  &kp LEFT &kp DOWN &kp RIGHT &kp LC(W)       &kp MINUS &kp N4  &kp N5  &kp N6  &kp LBKT  &kp EQUAL
-                &kp COMMA &kp J &kp K &kp LC(C) &kp LC(V) &kp L          &kp N0    &kp N1  &kp N2  &kp N3  &kp UNDER &kp BSLH
-                &kp DOT &kp SLASH                  &trans  &kp N         &kp LC(LA(DEL))  &kp LSHFT         &trans     &trans
+                &kp DEL   &kp P     &mkp MB4 &kp UP    &mkp MB5  &kp LC(LS(T))    &kp EXCL       &kp N7    &kp N8 &kp N9 &kp RBKT  &kp BSPC
+                &kp M     &kp H     &kp LEFT &kp DOWN  &kp RIGHT &kp LC(W)        &kp MINUS      &kp N4    &kp N5 &kp N6 &kp LBKT  &kp EQUAL
+                &kp COMMA &kp J     &kp K    &kp LC(C) &kp LC(V) &kp L            &kp N0         &kp N1    &kp N2 &kp N3 &kp UNDER &kp BSLH
+                &kp DOT   &kp SLASH                    &trans    &kp N            &kp LC(LA(DEL)) &kp LSHFT       &trans &trans
             >;
         };
 
         layer_3 {
             display-name = "Bluetooth"; // ← ★ここに追加！（システム・Bluetoothレイヤー）
             bindings = <
-                &trans &trans &trans &trans &trans &trans      &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3   &bt BT_SEL 4
-                &trans &trans &trans &trans &trans &trans      &trans  &trans        &trans        &trans        &trans         &out OUT_USB
-                &trans &trans &trans &trans &trans &trans      &trans  &trans        &trans        &trans        &bt BT_CLR_ALL &bt BT_CLR
-                &trans &trans               &trans &trans      &trans  &out OUT_BLE                              &trans         &trans
+                &trans &trans &trans &trans &trans &trans      &trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3   &bt BT_SEL 4
+                &trans &trans &trans &trans &trans &trans      &trans &trans       &trans       &trans       &trans         &out OUT_USB
+                &trans &trans &trans &trans &trans &trans      &trans &trans       &trans       &trans       &bt BT_CLR_ALL &bt BT_CLR
+                &trans &trans               &trans &trans      &trans &out OUT_BLE                           &trans         &trans
             >;
         };
         // 修正箇所①：reservedを消して、すべて&trans（元のキーをそのまま通す）にする
@@ -196,7 +190,7 @@
             >;
         };
 
-   extra2 {
+        extra2 {
             status = "reserved";
         };
     }; // ← ★これが keymap を閉じる括弧です！
