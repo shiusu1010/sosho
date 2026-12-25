@@ -51,3 +51,18 @@ config ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS
     default 2
 
 endif
+if SHIELD_SOSHO_R_BT_CENTRAL
+
+config ZMK_KEYBOARD_NAME
+    default "sosho"
+
+config ZMK_SPLIT
+    default y
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+config ZMK_POINTING
+    default y
+
+endif

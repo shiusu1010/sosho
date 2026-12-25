@@ -1,0 +1,20 @@
+#include "sosho_R.dtsi"
+
+/* 右手モジュール自体は封印したまま */
+&spi1 {
+    status = "disabled";
+};
+
+&trackball {
+    status = "disabled";
+};
+
+/* 左手Peripheralから飛んでくるトラックボール入力の受け口をONにする */
+&trackball_split {
+    status = "okay";
+};
+
+&trackball_listener {
+    status = "okay";
+    device = <&trackball_split>;
+};

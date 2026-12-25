@@ -36,6 +36,5 @@ include:
   # 右手側だけPOINTING/MOUSEを有効化する（右手モジュール自体は封印したまま）。
   # ==============================
   - board: xiao_ble/nrf52840/zmk
-    shield: sosho_R_trackball
+    shield: sosho_R_bt_central
     artifact-name: sosho_R_bt_central
-    cmake-args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y -DCONFIG_ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS=1 -DCONFIG_ZMK_POINTING=y -DCONFIG_ZMK_MOUSE=y -DCONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY=y -DCONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING=y -DCONFIG_ZMK_KEYBOARD_NAME="sosho"
