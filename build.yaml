@@ -36,5 +36,8 @@ include:
   # 右手側だけPOINTING/MOUSEを有効化する（右手モジュール自体は封印したまま）。
   # ==============================
   - board: xiao_ble/nrf52840/zmk
-    shield: sosho_R_bt_central
+    shield: sosho_R_bt_central rgbled_adapter
     artifact-name: sosho_R_bt_central
+  - board: xiao_ble/nrf52840/zmk
+    shield: sosho_L_bt_peripheral rgbled_adapter
+    artifact-name: sosho_L_bt_peripheral

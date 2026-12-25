@@ -14,3 +14,6 @@ config SHIELD_SOSHO_DONGLE
     def_bool $(shields_list_contains,sosho_dongle)
 config SHIELD_SOSHO_R_BT_CENTRAL
     def_bool $(shields_list_contains,sosho_R_bt_central)
+
+config SHIELD_SOSHO_L_BT_PERIPHERAL
+    def_bool $(shields_list_contains,sosho_L_bt_peripheral)

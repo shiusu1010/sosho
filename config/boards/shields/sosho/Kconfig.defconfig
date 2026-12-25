@@ -66,3 +66,13 @@ config ZMK_POINTING
     default y
 
 endif
+
+if SHIELD_SOSHO_L_BT_PERIPHERAL
+
+config ZMK_KEYBOARD_NAME
+    default "sosho-L"
+
+config ZMK_SPLIT
+    default y
+
+endif
